@@ -44,6 +44,17 @@ The cause and effect chains (the three decisions in "Setiap keputusan ada hargan
 - One designed moment: on load, the hero title and its art settle in. It is skipped when the visitor prefers reduced motion.
 - Painted art comes from the game's own folders (`hero-observatory`, `art-*`, `harbor-1900`). No artwork is used twice.
 
+## Search engines
+
+Live domain: https://fictnationcorp.bitevacapital.id/
+
+- `index.html` head holds the title, description, canonical URL, Open Graph and Twitter tags, and JSON-LD
+  (Organization, WebSite, VideoGame). All URLs there are absolute, so change them if the domain changes.
+- `robots.txt` allows everything and points to `sitemap.xml`. Both use the live domain.
+- `assets/img/og-image.jpg` (1200x630) is the link preview. Rebuild it from `hero-observatory.webp` if the tagline changes.
+- Indonesian is the text in the HTML, so that is what crawlers index. The English toggle runs in JavaScript only.
+- Bump `lastmod` in `sitemap.xml` when the content changes.
+
 ## Content rules
 
 - Only show features that exist in the game. Screenshots are from the development build and are labelled as such.

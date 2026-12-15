@@ -2,8 +2,8 @@
    Every data-i, data-i-alt and data-i-label key in the page needs an entry here
    (run `node tools/check-i18n.mjs` to verify). */
 window.FN_EN = {
-  "meta.title": "FictNation Corporation",
-  "meta.desc": "FictNation Corporation develops and publishes FictNation 1900, a nation-building strategy game set on the world map of 1900. In development.",
+  "meta.title": "FictNation Corporation | Developer and publisher of FictNation 1900",
+  "meta.desc": "FictNation Corporation develops and publishes FictNation 1900, a nation-building strategy game set on the world map of 1900. Build your country from one province into a superpower. In development.",
 
   "skip": "Skip to content",
   "nav.aria": "Main menu",
