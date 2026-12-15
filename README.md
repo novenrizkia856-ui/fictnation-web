@@ -1,0 +1,54 @@
+# FictNation Corporation website
+
+Company site for FictNation Corporation (FN Corp), developer and publisher of **FictNation 1900**.
+The game is not released, so the site is view only: no download links, no accounts.
+
+Static HTML, CSS, and vanilla JavaScript. No build step.
+
+## Run it
+
+```powershell
+python -m http.server 5640 --bind 127.0.0.1
+```
+
+Open http://127.0.0.1:5640/. Opening `index.html` directly also works.
+
+## Structure
+
+| Path | What it is |
+| --- | --- |
+| `index.html` | All content, written in Indonesian (the source language) |
+| `css/style.css` | Design tokens at the top, then one block per section |
+| `js/main.js` | Language switch, cause and effect widget, screenshot tabs, hero camera pull |
+| `js/i18n.js` | English strings, keyed by the `data-i`, `data-i-alt`, and `data-i-label` attributes |
+| `assets/img/` | Optimised images (WebP), generated from the game and office folders |
+| `tools/prepare_assets.py` | Rebuilds `assets/img/` from `D:\FictNation1900` and `D:\fictnation-office` |
+| `tools/check-i18n.mjs` | Fails if a page key has no English string, or the other way around |
+
+## Editing copy
+
+1. Change the Indonesian text in `index.html`.
+2. Change the matching English string in `js/i18n.js`.
+3. Run `node tools/check-i18n.mjs`.
+
+The cause and effect chains (the three decisions in "Setiap keputusan ada harganya") live in
+`js/main.js` for Indonesian and in `js/i18n.js` under `chains` for English.
+
+## Design notes
+
+- Palette comes from the game: ocean teal (`--abyss`, `--deep`), panel oxblood, logo brass.
+- Type: Old Standard TT for headings, Barlow for text. Both load from Google Fonts, with Georgia and system sans as fallbacks.
+- One designed moment: on load, the hero map pulls back from a single province (`.hero.go` in the CSS,
+  `layoutMap()` in `js/main.js`). It is skipped when the visitor prefers reduced motion.
+
+## Content rules
+
+- Only show features that exist in the game. Screenshots are from the development build and are labelled as such.
+- Do not compare the game with other titles on this site. Positioning rules live in
+  `D:\fictnation-office\02-riset-pemain-dan-pasar\target-pasar\README.md`.
+- No pricing or business model claims until the owner confirms them.
+- Instagram: https://www.instagram.com/fictnation_official/
+
+## Credits
+
+Map data: Natural Earth, Copernicus DEM (DLR, Airbus DS), and ESA WorldCover 2021 (CC BY 4.0), as shown in the game.
