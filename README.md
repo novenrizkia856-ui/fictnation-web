@@ -19,7 +19,7 @@ Open http://127.0.0.1:5640/. Opening `index.html` directly also works.
 | --- | --- |
 | `index.html` | All content, written in Indonesian (the source language) |
 | `css/style.css` | Design tokens at the top, then one block per section |
-| `js/main.js` | Language switch, cause and effect widget, screenshot tabs, hero camera pull |
+| `js/main.js` | Language switch, cause and effect widget, screenshot rail, bar that hides on scroll, mobile menu |
 | `js/i18n.js` | English strings, keyed by the `data-i`, `data-i-alt`, and `data-i-label` attributes |
 | `assets/img/` | Optimised images (WebP), generated from the game and office folders |
 | `tools/prepare_assets.py` | Rebuilds `assets/img/` from `D:\FictNation1900` and `D:\fictnation-office` |
@@ -36,10 +36,13 @@ The cause and effect chains (the three decisions in "Setiap keputusan ada hargan
 
 ## Design notes
 
-- Palette comes from the game: ocean teal (`--abyss`, `--deep`), panel oxblood, logo brass.
+- Layout rhythm follows a classic game publisher site: fixed bar, full-bleed hero, a card rail of screenshots,
+  a centered statement, split text and image blocks, a link footer. Only the structure is borrowed. All images,
+  words, and the logo are FictNation's own.
+- Palette comes from the game: ocean ink (`--ink`), panel oxblood, logo brass, bone white.
 - Type: Old Standard TT for headings, Barlow for text. Both load from Google Fonts, with Georgia and system sans as fallbacks.
-- One designed moment: on load, the hero map pulls back from a single province (`.hero.go` in the CSS,
-  `layoutMap()` in `js/main.js`). It is skipped when the visitor prefers reduced motion.
+- One designed moment: on load, the hero title and its art settle in. It is skipped when the visitor prefers reduced motion.
+- Painted art comes from the game's own folders (`hero-observatory`, `art-*`, `harbor-1900`). No artwork is used twice.
 
 ## Content rules
 

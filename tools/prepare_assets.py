@@ -25,6 +25,10 @@ def webp(src, name, width=None, quality=82):
 webp(GAME / "brand/fictnation-logo.webp", "fn-logo.webp", 360, 90)
 webp(GAME / "command-room/diplomatic-seal-v1.webp", "seal.webp", 320, 90)
 webp(GAME / "command-room/harbor-1900.webp", "harbor-1900.webp", 1536, 80)
+webp(GAME / "platform/observatory-v1.webp", "hero-observatory.webp", 1672, 82)
+webp(GAME / "nation-news/warehouse-800.webp", "art-ekonomi.webp", 800, 84)
+webp(GAME / "nation-news/harbor-800.webp", "art-krisis.webp", 800, 84)
+webp(GAME / "nation-news/delegation-800.webp", "art-politik.webp", 800, 84)
 Image.open(GAME / "brand/icon-64.png").save(OUT / "icon-64.png")
 Image.open(GAME / "brand/icon-180.png").save(OUT / "icon-180.png")
 
