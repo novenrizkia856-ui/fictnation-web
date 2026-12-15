@@ -126,18 +126,18 @@ main { padding-top: var(--nav-h); }
 .hero-shade {
   position: absolute; inset: 0; z-index: -1;
   background:
-    linear-gradient(90deg, rgba(10, 18, 22, .92) 0%, rgba(10, 18, 22, .55) 45%, rgba(10, 18, 22, 0) 75%),
-    linear-gradient(0deg, var(--ink) 0%, rgba(10, 18, 22, 0) 30%);
+    radial-gradient(ellipse 70% 65% at 50% 58%, rgba(10, 18, 22, .86) 0%, rgba(10, 18, 22, .55) 55%, rgba(10, 18, 22, .1) 100%),
+    linear-gradient(0deg, var(--ink) 0%, rgba(10, 18, 22, 0) 28%);
 }
-.hero-in { padding: 4rem var(--pad) 4rem; max-width: 1240px; width: 100%; margin-inline: auto; }
+.hero-in { padding: 4rem var(--pad) 4.5rem; max-width: 1240px; width: 100%; margin-inline: auto; text-align: center; }
 .hero h1 {
   font: 700 clamp(3rem, 9vw, 7.2rem)/.95 var(--serif); letter-spacing: -.015em;
-  max-width: 11ch; text-wrap: balance;
+  max-width: 14ch; margin-inline: auto; text-wrap: balance;
 }
 .tagline { margin-top: 1.4rem; font: 400 italic clamp(1.4rem, 2.8vw, 2.1rem)/1.25 var(--serif); color: var(--brass); }
-.hero-lede { margin-top: 1rem; max-width: 34rem; font-size: 1.125rem; color: var(--bone); }
+.hero-lede { margin: 1rem auto 0; max-width: 36rem; font-size: 1.125rem; color: var(--bone); }
 .hero-status { margin-top: 1rem; font-weight: 600; font-size: .95rem; letter-spacing: .04em; color: var(--mute); }
-.actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .75rem; }
+.actions { margin-top: 2rem; display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }
 
 /* one orchestrated moment on load: the title settles in */
 .js .hero h1, .js .hero .tagline, .js .hero-lede, .js .hero-status, .js .hero .actions { opacity: 0; transform: translateY(14px); }
