@@ -2,8 +2,8 @@
    Every data-i, data-i-alt and data-i-label key in the page needs an entry here
    (run `node tools/check-i18n.mjs` to verify). */
 window.FN_EN = {
-  "meta.title": "FictNation Corporation | Developer and publisher of FictNation 1900",
-  "meta.desc": "FictNation Corporation develops and publishes FictNation 1900, a nation-building strategy game set on the world map of 1900. Build your country from one province into a superpower. In development.",
+  "meta.title": "FictNation Corporation | Game developer of FictNation 1900",
+  "meta.desc": "FictNation Corporation develops FictNation 1900, a nation-building strategy game set on the world map of 1900. Build your country from one province into a superpower. In development.",
 
   "skip": "Skip to content",
   "nav.aria": "Main menu",
@@ -15,7 +15,7 @@ window.FN_EN = {
   "nav.news": "News",
 
   "hero.tag": "From one province to a superpower.",
-  "hero.lede": "A nation-building strategy game set on the world map of 1900, developed and published by FictNation Corporation.",
+  "hero.lede": "A nation-building strategy game set on the world map of 1900, developed by FictNation Corporation.",
   "hero.status": "In development. No downloads yet.",
   "btn.game": "About the game",
   "btn.ig": "Follow on Instagram",
@@ -84,12 +84,12 @@ window.FN_EN = {
   "chain.war": "Go to war",
 
   "co.h2": "We make games about leading a country.",
-  "co.p1": "FictNation Corporation develops and publishes the FictNation game. Our team was founded on 28 November 2026. Right now we are working on one game: FictNation 1900.",
+  "co.p1": "FictNation Corporation develops the FictNation game. Our team was founded on 28 November 2026. We focus on making the game and introducing it to players. Right now we are working on one game: FictNation 1900.",
   "co.p2": "We like strategy where cause and effect can be understood. Players should be able to trace why their country is starving, on strike, or thriving.",
   "co.box": "Company facts",
   "co.k1": "Name",
   "co.k2": "Role",
-  "co.v2": "Game developer and publisher",
+  "co.v2": "Game development and marketing",
   "co.k3": "Founded",
   "co.v3": "28 November 2026",
   "co.k4": "Game",
@@ -114,7 +114,7 @@ window.FN_EN = {
   "fol.h": "Follow the progress of FictNation.",
   "fol.p": "We announce every update on Instagram. That is where you will hear first when there is release news.",
 
-  "foot.line": "Developer and publisher of FictNation 1900.",
+  "foot.line": "Game developer of FictNation 1900.",
   "foot.c1": "Game",
   "foot.l1": "Our game",
   "foot.l2": "About the game",
