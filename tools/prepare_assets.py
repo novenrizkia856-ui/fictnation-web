@@ -13,8 +13,10 @@ OUT = Path(__file__).resolve().parent.parent / "assets" / "img"
 OUT.mkdir(parents=True, exist_ok=True)
 
 
-def webp(src, name, width=None, quality=82):
+def webp(src, name, width=None, quality=82, crop=None):
     im = Image.open(src)
+    if crop:
+        im = im.crop(crop(im))
     if width and im.width > width:
         im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
     im.save(OUT / name, "WEBP", quality=quality, method=6)
@@ -34,9 +36,15 @@ Image.open(GAME / "brand/icon-180.png").save(OUT / "icon-180.png")
 
 # Screenshots of the development build
 webp(SHOTS / "peta-25d-2026-12-05/1-eropa.png", "hero-map.webp", 1600, 86)
-webp(SHOTS / "peta-25d-p2/f-Berlin.png", "shot-kota.webp", 1600, 80)
+# The source frame carries a red build label in its top left corner, so the top strip is cropped away.
+webp(SHOTS / "peta-25d-p2/f-Berlin.png", "shot-kota.webp", 1600, 80, crop=lambda im: (0, 104, im.width, im.height))
 webp(SHOTS / "ui-2026-12-04/02-pc-ekonomi.png", "shot-ekonomi.webp", 1800, 80)
 webp(SHOTS / "ui-2026-12-04/03-pc-bangun.png", "shot-bangun.webp", 1800, 80)
 webp(SHOTS / "ui-2026-12-04/07-pc-politik-keputusan.png", "shot-politik.webp", 1800, 78)
 webp(SHOTS / "kabar-2026-12-05/pc-1-letter.png", "shot-kabar.webp", 1600, 80)
 webp(SHOTS / "ui-2026-12-04/08-hp-ringkasan.png", "shot-hp.webp", 720, 80)
+webp(SHOTS / "peta-25d-optimasi/game-pc-default.png", "shot-peta.webp", 1600, 80)
+webp(SHOTS / "ui-2026-12-04/04-pc-warga.png", "shot-warga.webp", 1800, 78)
+webp(SHOTS / "ui-2026-12-04/05-pc-militer.png", "shot-militer.webp", 1800, 78)
+webp(SHOTS / "ui-2026-12-04/06-pc-politik-ringkasan.png", "shot-politik-ringkasan.webp", 1800, 78)
+webp(SHOTS / "singleplayer-lobi/lobi-awal.png", "shot-lobi.webp", 1360, 80)

@@ -18,6 +18,7 @@ Open http://127.0.0.1:5640/. Opening `index.html` directly also works.
 | Path | What it is |
 | --- | --- |
 | `index.html` | All content, written in Indonesian (the source language) |
+| `game/index.html` | The full guide to the game (what is in it, how it plays, systems, glossary). Same Indonesian-first rule |
 | `css/style.css` | Design tokens at the top, then one block per section |
 | `js/main.js` | Language switch, cause and effect widget, screenshot rail, bar that hides on scroll, mobile menu |
 | `js/i18n.js` | English strings, keyed by the `data-i`, `data-i-alt`, and `data-i-label` attributes |
@@ -30,6 +31,9 @@ Open http://127.0.0.1:5640/. Opening `index.html` directly also works.
 1. Change the Indonesian text in `index.html`.
 2. Change the matching English string in `js/i18n.js`.
 3. Run `node tools/check-i18n.mjs`.
+
+The checker reads both `index.html` and `game/index.html`. The guide page sets `data-meta="g.meta"` on `<html>`, so its English title and description live under `g.meta.title` and `g.meta.desc`.
+Facts on the guide page come from `D:\FictNation1900\README.md` (the "Isi game" table) and the orientation document in the office folder. Add a feature there only once it exists in the game.
 
 The cause and effect chains (the three decisions in "Setiap keputusan ada harganya") live in
 `js/main.js` for Indonesian and in `js/i18n.js` under `chains` for English.

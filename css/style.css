@@ -308,3 +308,123 @@ main { padding-top: var(--nav-h); }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js .hero h1, .js .hero .tagline, .js .hero-lede, .js .hero-status, .js .hero .actions, .js .hero-art { opacity: 1; transform: none; }
 }
+
+/* ======================================================================
+   Guide page (game/index.html) and the link block on the home page
+   ====================================================================== */
+.more-link { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 2rem; margin-top: clamp(3rem, 6vw, 4.5rem); padding-top: 2rem; border-top: 1px solid var(--line); }
+.more-link p { max-width: 34rem; color: #cfd2c8; font-size: 1.1rem; }
+
+.page-hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: min(52vh, 520px); display: grid; align-items: center;
+  background: var(--ink-2); margin-top: var(--nav-h);
+}
+.page-hero .hero-shade { background: radial-gradient(ellipse 75% 80% at 50% 55%, rgba(10, 18, 22, .88) 0%, rgba(10, 18, 22, .6) 60%, rgba(10, 18, 22, .25) 100%), linear-gradient(0deg, var(--ink) 0%, rgba(10, 18, 22, 0) 30%); }
+.page-hero .hero-in { padding-block: 3.5rem; text-align: center; }
+.page-hero h1 { font: 700 clamp(2.4rem, 6vw, 4.6rem)/1.02 var(--serif); letter-spacing: -.01em; text-wrap: balance; }
+.page-hero .hero-lede { margin: 1.2rem auto 0; max-width: 38rem; }
+.doc-page main { padding-top: 0; }
+.js .page-hero .hero-art { transform: scale(1.05); }
+.js.ready .page-hero .hero-art { transform: none; transition: transform 2s ease; }
+
+.doc { display: grid; gap: 1.5rem; padding-block: 2rem 1rem; }
+@media (min-width: 1000px) { .doc { grid-template-columns: 230px minmax(0, 1fr); gap: 4rem; padding-top: 3rem; } }
+
+.toc { align-self: start; }
+@media (min-width: 1000px) { .toc { position: sticky; top: calc(var(--nav-h) + 24px); } }
+.toc-box { border: 1px solid var(--line); border-radius: 2px; background: var(--ink-2); }
+.toc summary { list-style: none; cursor: pointer; padding: 1rem 1.1rem; font: 700 1.1rem/1.2 var(--serif); display: flex; justify-content: space-between; align-items: center; }
+.toc summary::-webkit-details-marker { display: none; }
+.toc summary::after { content: ""; width: 9px; height: 9px; border-right: 2px solid var(--bone); border-bottom: 2px solid var(--bone); transform: rotate(45deg) translateY(-2px); transition: transform .2s; }
+.toc-box[open] summary::after { transform: rotate(-135deg); }
+@media (min-width: 1000px) { .toc summary { cursor: default; pointer-events: none; } .toc summary::after { display: none; } }
+.toc ol { padding: 0 0 .6rem; }
+.toc a { display: block; padding: .5rem 1.1rem; text-decoration: none; color: var(--mute); font-size: .98rem; line-height: 1.3; border-left: 3px solid transparent; }
+.toc a:hover { color: var(--bone); }
+.toc a[aria-current] { color: var(--bone); border-left-color: var(--brass); background: rgba(205, 165, 74, .07); font-weight: 600; }
+
+.doc-body { min-width: 0; }
+.blk { padding-block: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid var(--line); }
+.blk:first-child { border-top: 0; padding-top: 1rem; }
+.blk h2 { font: 700 clamp(1.8rem, 3.2vw, 2.6rem)/1.15 var(--serif); text-wrap: balance; }
+.blk > .big { margin-top: 1rem; max-width: 40rem; }
+.blk p { max-width: 40rem; }
+
+.qa { margin-top: 1.8rem; border-top: 1px solid var(--line); }
+.qa > div { display: grid; gap: .2rem 2rem; padding: .95rem 0; border-bottom: 1px solid var(--line); }
+.qa dt { color: var(--brass); font-weight: 600; }
+.qa dd { color: #e2dcc8; }
+@media (min-width: 700px) { .qa > div { grid-template-columns: 11rem 1fr; } }
+
+.two { display: grid; gap: 2rem; margin-top: 1.6rem; align-items: start; }
+@media (min-width: 800px) { .two { grid-template-columns: 1fr 1.15fr; gap: 2.5rem; } }
+.two .copy p + p { margin-top: .9rem; }
+
+.shotfig { border: 1px solid var(--line); border-radius: 2px; overflow: hidden; background: var(--ink-3); }
+.shotfig img { width: 100%; height: auto; }
+.shotfig figcaption { padding: .7rem .95rem .85rem; color: var(--mute); font-size: .92rem; line-height: 1.4; }
+.shotfig.phone { max-width: 270px; justify-self: center; }
+
+.facts { margin-top: 2.4rem; }
+
+.steps { counter-reset: st; margin-top: 2rem; display: grid; gap: 0; }
+.steps li { counter-increment: st; display: grid; grid-template-columns: 3rem 1fr; gap: 0 1rem; padding: 1.3rem 0; border-top: 1px solid var(--line); }
+.steps li:last-child { border-bottom: 1px solid var(--line); }
+.steps li::before { content: counter(st); grid-row: 1 / span 2; font: 700 2.2rem/1 var(--serif); color: var(--brass); }
+.steps h3 { font-size: 1.3rem; }
+.steps p { margin-top: .3rem; color: #d3d6cb; max-width: 38rem; }
+
+.sys { display: grid; gap: 1.6rem 2.5rem; margin-top: clamp(2.5rem, 5vw, 3.5rem); padding-top: clamp(2rem, 4vw, 3rem); border-top: 1px solid var(--line); align-items: start; }
+.sys:first-of-type { margin-top: 2rem; }
+@media (min-width: 900px) {
+  .sys { grid-template-columns: 1fr 1fr; }
+  .sys.flip .shotfig { order: -1; }
+  .sys.nofig { grid-template-columns: minmax(0, 40rem); }
+}
+.sys-head { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .9rem; }
+.sys h3 { font: 700 clamp(1.5rem, 2.4vw, 1.9rem)/1.15 var(--serif); }
+.pill { font: 600 .8rem/1 var(--sans); letter-spacing: .02em; padding: .38rem .6rem; border: 1px solid var(--brass-dim); color: var(--brass); border-radius: 2px; }
+.lead { margin-top: .8rem; color: #ece6d3; font-size: 1.1rem; }
+.sys h4, .mode h4 { margin-top: 1.4rem; font: 600 .98rem/1.2 var(--sans); color: var(--mute); }
+.can { margin-top: .6rem; display: grid; gap: .5rem; }
+.can li { position: relative; padding-left: 1.3rem; line-height: 1.5; }
+.can li::before { content: ""; position: absolute; left: 0; top: .6em; width: 7px; height: 7px; background: var(--brass); transform: rotate(45deg); }
+.can.minus li::before { background: transparent; border: 1.5px solid var(--mute); }
+.note-in { margin-top: 1rem; padding: .7rem 0 .7rem 1rem; border-left: 3px solid var(--oxblood); color: #d3d6cb; }
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1rem; }
+.chips li { padding: .4rem .75rem; border: 1px solid var(--line); border-radius: 2px; font-size: .92rem; background: var(--ink-2); }
+
+.chain-blk .decisions { margin-top: 1.6rem; }
+
+.modes-grid { display: grid; gap: var(--pad); margin-top: 2rem; }
+@media (min-width: 800px) { .modes-grid { grid-template-columns: 1fr 1fr; } }
+.mode { margin-top: 0; padding: 1.5rem 1.4rem 1.6rem; background: var(--ink-2); border: 1px solid var(--line); border-radius: 2px; }
+.mode h3 { font: 700 1.4rem/1.2 var(--serif); }
+.mode p { margin-top: .6rem; color: #d3d6cb; }
+.mode.wide { display: grid; gap: 1.6rem 2.5rem; margin-top: var(--pad); align-items: start; }
+@media (min-width: 900px) { .mode.wide { grid-template-columns: 1.1fr 1fr; } }
+.mode .shotfig { margin: 0; }
+.modes-list { margin-top: .9rem; display: grid; gap: 0; border-top: 1px solid var(--line); }
+.modes-list > div { padding: .75rem 0; border-bottom: 1px solid var(--line); }
+.modes-list dt { font-weight: 600; color: #f3eedd; }
+.modes-list dd { color: #cfd2c8; }
+.mode .can { margin-bottom: .2rem; }
+
+.fit { display: grid; gap: 2rem; margin-top: 1.8rem; }
+@media (min-width: 800px) { .fit { grid-template-columns: 1fr 1fr; gap: 3rem; } }
+.fit h3 { font: 700 1.3rem/1.25 var(--serif); }
+.fit .can { margin-top: .9rem; }
+
+.doc-body .principles { margin-top: 1.8rem; }
+@media (min-width: 800px) { .doc-body .principles { grid-template-columns: 1fr 1fr; gap: 1.6rem 2rem; } }
+
+.gloss { margin-top: 1.6rem; display: grid; gap: 0; border-top: 1px solid var(--line); }
+.gloss > div { padding: .9rem 0; border-bottom: 1px solid var(--line); display: grid; gap: .2rem 2rem; }
+.gloss dt { font-weight: 600; color: var(--brass); }
+.gloss dd { color: #d3d6cb; }
+@media (min-width: 700px) { .gloss > div { grid-template-columns: 12rem 1fr; } }
+
+.follow .actions { margin-top: 1.8rem; justify-content: flex-start; }
+.follow .actions .btn { margin-top: 0; }
+@media (max-width: 560px) { .more-link .btn { width: 100%; } }

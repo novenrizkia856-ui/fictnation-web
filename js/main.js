@@ -57,9 +57,10 @@
 
     var title = document.querySelector('title');
     var desc = document.querySelector('meta[name="description"]');
+    var mk = doc.getAttribute('data-meta') || 'meta';
     if (!title.dataset.idT) { title.dataset.idT = title.textContent; desc.dataset.idT = desc.getAttribute('content'); }
-    title.textContent = lang === 'en' ? EN['meta.title'] : title.dataset.idT;
-    desc.setAttribute('content', lang === 'en' ? EN['meta.desc'] : desc.dataset.idT);
+    title.textContent = lang === 'en' ? EN[mk + '.title'] : title.dataset.idT;
+    desc.setAttribute('content', lang === 'en' ? EN[mk + '.desc'] : desc.dataset.idT);
 
     document.querySelectorAll('.lang button').forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
@@ -78,6 +79,7 @@
   var note = document.getElementById('chainNote');
 
   function renderChain(key, animate) {
+    if (!list || !note) return;
     var data = (CHAINS[lang] || CHAINS.id)[key];
     if (!data) return;
     list.innerHTML = '';
@@ -109,26 +111,29 @@
   var next = document.getElementById('next');
 
   function step(dir) {
+    if (!rail) return;
     var card = rail.querySelector('.card');
     var gap = parseFloat(getComputedStyle(rail).columnGap) || 16;
     var by = (card ? card.getBoundingClientRect().width + gap : rail.clientWidth * 0.8) * dir;
     rail.scrollBy({ left: by, behavior: reduceMotion ? 'auto' : 'smooth' });
   }
-  prev.addEventListener('click', function () { step(-1); });
-  next.addEventListener('click', function () { step(1); });
+  if (rail && prev && next) {
+    prev.addEventListener('click', function () { step(-1); });
+    next.addEventListener('click', function () { step(1); });
 
-  function updateArrows() {
-    prev.disabled = rail.scrollLeft < 4;
-    next.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4;
+    var updateArrows = function () {
+      prev.disabled = rail.scrollLeft < 4;
+      next.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4;
+    };
+    rail.addEventListener('scroll', updateArrows, { passive: true });
+    window.addEventListener('resize', updateArrows);
+    updateArrows();
+
+    rail.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+    });
   }
-  rail.addEventListener('scroll', updateArrows, { passive: true });
-  window.addEventListener('resize', updateArrows);
-  updateArrows();
-
-  rail.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
-  });
 
   /* ---------- Navigation: hides while scrolling down, returns on the way up ---------- */
   var nav = document.getElementById('nav');
@@ -162,6 +167,29 @@
 
   // Keep a focused link visible even when the bar is tucked away
   nav.addEventListener('focusin', function () { nav.classList.remove('hide'); });
+
+  /* ---------- Guide page: contents list follows the reader ---------- */
+  var tocLinks = [].slice.call(document.querySelectorAll('.toc a'));
+  if (tocLinks.length && 'IntersectionObserver' in window) {
+    var byId = {};
+    tocLinks.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+    var seen = {};
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { seen[en.target.id] = en.isIntersecting; });
+      var current = null;
+      Object.keys(byId).forEach(function (id) { if (!current && seen[id]) current = id; });
+      if (!current) return;
+      tocLinks.forEach(function (a) { a.removeAttribute('aria-current'); });
+      byId[current].setAttribute('aria-current', 'true');
+    }, { rootMargin: '-15% 0px -70% 0px' });
+    Object.keys(byId).forEach(function (id) {
+      var sec = document.getElementById(id);
+      if (sec) io.observe(sec);
+    });
+  }
+  // On narrow screens the contents list starts folded so the page opens on the text
+  var tocBox = document.getElementById('tocBox');
+  if (tocBox && window.matchMedia('(max-width: 999px)').matches) tocBox.open = false;
 
   /* ---------- Boot ---------- */
   var saved = null;

@@ -3,7 +3,8 @@
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
-const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const pages = ['../index.html', '../game/index.html'];
+const html = pages.map((p) => readFileSync(new URL(p, import.meta.url), 'utf8')).join('\n');
 const src = readFileSync(new URL('../js/i18n.js', import.meta.url), 'utf8');
 const ctx = { window: {} };
 vm.runInNewContext(src, ctx);
@@ -11,6 +12,7 @@ const en = ctx.window.FN_EN;
 
 const used = new Set();
 for (const m of html.matchAll(/data-i(?:-alt|-label)?="([^"]+)"/g)) used.add(m[1]);
+for (const m of html.matchAll(/data-meta="([^"]+)"/g)) { used.add(m[1] + '.title'); used.add(m[1] + '.desc'); }
 used.add('meta.title');
 used.add('meta.desc');
 
