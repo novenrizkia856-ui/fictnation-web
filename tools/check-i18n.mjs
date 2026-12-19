@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
-const pages = ['../index.html', '../game/index.html'];
+const pages = ['../index.html', '../game/index.html', '../devdiary/index.html', '../devdiary/2026-12-19/index.html'];
 const html = pages.map((p) => readFileSync(new URL(p, import.meta.url), 'utf8')).join('\n');
 const src = readFileSync(new URL('../js/i18n.js', import.meta.url), 'utf8');
 const ctx = { window: {} };

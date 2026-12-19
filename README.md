@@ -19,6 +19,8 @@ Open http://127.0.0.1:5640/. Opening `index.html` directly also works.
 | --- | --- |
 | `index.html` | All content, written in Indonesian (the source language) |
 | `game/index.html` | The full guide to the game (what is in it, how it plays, systems, glossary). Same Indonesian-first rule |
+| `devdiary/index.html` | Dev Diary list, newest note first |
+| `devdiary/<yyyy-mm-dd>/index.html` | One dev diary note, dated by its folder name |
 | `css/style.css` | Design tokens at the top, then one block per section |
 | `js/main.js` | Language switch, cause and effect widget, screenshot rail, bar that hides on scroll, mobile menu |
 | `js/i18n.js` | English strings, keyed by the `data-i`, `data-i-alt`, and `data-i-label` attributes |
@@ -32,8 +34,21 @@ Open http://127.0.0.1:5640/. Opening `index.html` directly also works.
 2. Change the matching English string in `js/i18n.js`.
 3. Run `node tools/check-i18n.mjs`.
 
-The checker reads both `index.html` and `game/index.html`. The guide page sets `data-meta="g.meta"` on `<html>`, so its English title and description live under `g.meta.title` and `g.meta.desc`.
+The checker reads `index.html`, `game/index.html` and the dev diary pages listed in its `pages`. The guide page sets `data-meta="g.meta"` on `<html>`, so its English title and description live under `g.meta.title` and `g.meta.desc`.
 Facts on the guide page come from `D:\FictNation1900\README.md` (the "Isi game" table) and the orientation document in the office folder. Add a feature there only once it exists in the game.
+
+## Adding a dev diary note
+
+1. Copy the newest note folder to `devdiary/<yyyy-mm-dd>/` (the publication date) and rewrite it. Set
+   `data-meta="eN.meta"`, the canonical URL, `og:*`, `article:published_time`, the JSON-LD dates, and every `<time datetime>`.
+   Give its keys a new prefix (`e2.`, `e3.`, ...). Shared keys (`e.pub`, `e.by`, `e.back`, `nav.*`, `foot.*`) stay.
+2. Add a card at the **top** of the list in `devdiary/index.html` (`d.eN.no`, `d.eN.date`, `d.eN.sum`) and the note to
+   its JSON-LD `blogPost`.
+3. Put its images in `assets/img/devdiary/`, named `<yyyy-mm-dd>-<name>.webp`.
+4. Add the English strings to `js/i18n.js`, add the note's page to `pages` in `tools/check-i18n.mjs`, and run it.
+5. Add the note to `sitemap.xml` and bump the `lastmod` of `/devdiary/`.
+6. Only write about what was actually built. Say plainly when a system has its engine done but no screen yet, and label
+   every image as coming from the development build.
 
 The cause and effect chains (the three decisions in "Setiap keputusan ada harganya") live in
 `js/main.js` for Indonesian and in `js/i18n.js` under `chains` for English.

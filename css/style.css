@@ -90,11 +90,11 @@ ul, ol { list-style: none; }
 }
 .nav.open .menu a { font: 700 1.6rem/1 var(--serif); padding: 1.1rem 0; border-bottom: 1px solid var(--line); text-decoration: none; }
 
-@media (min-width: 900px) {
+@media (min-width: 1100px) {
   .burger { display: none; }
   .menu { display: flex; gap: clamp(1.25rem, 2.6vw, 2.6rem); margin-right: auto; margin-left: 1.5rem; }
   .menu a {
-    text-decoration: none; font: 600 .875rem/1 var(--sans); letter-spacing: .12em; text-transform: uppercase;
+    text-decoration: none; font: 600 .875rem/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; white-space: nowrap;
     padding: .5rem 0; border-bottom: 2px solid transparent;
   }
   .menu a:hover { border-bottom-color: var(--brass); }
@@ -428,3 +428,32 @@ main { padding-top: var(--nav-h); }
 .follow .actions { margin-top: 1.8rem; justify-content: flex-start; }
 .follow .actions .btn { margin-top: 0; }
 @media (max-width: 560px) { .more-link .btn { width: 100%; } }
+
+/* Dev diary: dated list and entry pages */
+.diary { padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+.diary-h { font: 700 clamp(1.6rem, 3vw, 2.2rem)/1.15 var(--serif); padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+.diary-card { display: grid; gap: 1.25rem; padding-block: 2rem; border-bottom: 1px solid var(--line); }
+@media (min-width: 820px) { .diary-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 2.5rem; align-items: center; } }
+.diary-shot { display: block; border: 1px solid var(--line); border-radius: 2px; overflow: hidden; background: var(--ink-3); }
+.diary-shot img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .4s ease; }
+.diary-shot:hover img { transform: scale(1.02); }
+.diary-meta { display: flex; flex-wrap: wrap; gap: .4rem .9rem; align-items: baseline; font-size: .95rem; }
+.diary-no { color: var(--brass); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; font-size: .82rem; }
+.diary-meta time { color: var(--bone); font-weight: 600; }
+.diary-text h3 { margin-top: .55rem; font: 700 clamp(1.5rem, 2.6vw, 2rem)/1.15 var(--serif); }
+.diary-text h3 a { text-decoration: none; }
+.diary-text h3 a:hover { color: var(--brass); }
+.diary-text p:not(.diary-meta) { margin-top: .8rem; color: #d9d6c8; max-width: 38rem; }
+.diary-more { display: inline-block; margin-top: 1rem; color: var(--brass); font-weight: 600; text-underline-offset: 4px; }
+.diary-note { margin-top: 1.5rem; color: var(--mute); font-size: .92rem; }
+.entry-kicker { font-size: .9rem; letter-spacing: .08em; text-transform: uppercase; color: var(--brass); font-weight: 600; margin-bottom: 1rem; }
+.entry-kicker a { text-decoration: none; }
+.entry-kicker a:hover { text-decoration: underline; }
+.entry-date { margin-top: 1.1rem; color: var(--mute); font-size: 1rem; display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem .55rem; }
+.entry-date time { color: var(--bone); font-weight: 600; }
+.entry-copy { margin-top: 1.2rem; }
+.entry-copy p + p { margin-top: .95rem; }
+.entry-fig { margin-top: 1.8rem; }
+.entry-fig-hp { max-width: 300px; }
+.entry-end { margin-top: 2.2rem; }
+.blk > p:not(.big) { margin-top: 1rem; }

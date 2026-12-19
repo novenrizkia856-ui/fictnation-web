@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="id" data-meta="e1.meta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dev Diary #1, 19 Desember 2026: Hari pertama menuju Beta 2 | FictNation Corporation</title>
+<meta name="description" content="Beta pertama selesai dan pembangunan Beta 2 FictNation 1900 dimulai. Catatan hari pertama: langkah pertama yang menuntun, satu angka stok, peta wilayah yang lebih rinci, dan kebijakan buatan pemain.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0a1216">
+<link rel="canonical" href="https://fictnationcorp.bitevacapital.id/devdiary/2026-12-19/">
+<meta property="og:site_name" content="FictNation Corporation">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fictnationcorp.bitevacapital.id/devdiary/2026-12-19/">
+<meta property="og:title" content="Dev Diary #1: Hari pertama menuju Beta 2">
+<meta property="og:description" content="Beta pertama selesai dan pembangunan Beta 2 FictNation 1900 dimulai. Ini yang kami kerjakan di hari pertama.">
+<meta property="og:image" content="https://fictnationcorp.bitevacapital.id/assets/img/devdiary/2026-12-19-langkah-pertama.webp">
+<meta property="article:published_time" content="2026-12-19">
+<meta property="og:locale" content="id_ID">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dev Diary #1: Hari pertama menuju Beta 2">
+<meta name="twitter:description" content="Beta pertama selesai dan pembangunan Beta 2 FictNation 1900 dimulai. Ini yang kami kerjakan di hari pertama.">
+<meta name="twitter:image" content="https://fictnationcorp.bitevacapital.id/assets/img/devdiary/2026-12-19-langkah-pertama.webp">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://fictnationcorp.bitevacapital.id/devdiary/2026-12-19/#post", "headline": "Hari pertama menuju Beta 2", "url": "https://fictnationcorp.bitevacapital.id/devdiary/2026-12-19/", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "inLanguage": "id", "image": "https://fictnationcorp.bitevacapital.id/assets/img/devdiary/2026-12-19-langkah-pertama.webp", "author": {"@id": "https://fictnationcorp.bitevacapital.id/#org"}, "publisher": {"@id": "https://fictnationcorp.bitevacapital.id/#org"}, "isPartOf": {"@id": "https://fictnationcorp.bitevacapital.id/devdiary/#blog"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "FictNation Corporation", "item": "https://fictnationcorp.bitevacapital.id/"}, {"@type": "ListItem", "position": 2, "name": "Dev Diary", "item": "https://fictnationcorp.bitevacapital.id/devdiary/"}, {"@type": "ListItem", "position": 3, "name": "Hari pertama menuju Beta 2", "item": "https://fictnationcorp.bitevacapital.id/devdiary/2026-12-19/"}]}]}</script>
+<link rel="icon" href="/assets/img/icon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="doc-page">
+
+<a class="skip" href="#pembuka" data-i="skip">Langsung ke isi</a>
+
+<header class="nav" id="nav">
+  <a class="logo" href="/" aria-label="FictNation Corporation">
+    <img src="/assets/img/fn-logo.webp" alt="" width="48" height="47">
+    <span>FictNation</span>
+  </a>
+
+  <nav class="menu" id="menu" aria-label="Menu utama" data-i-label="nav.aria">
+    <a href="/game/" data-i="nav.game">Game</a>
+    <a href="/devdiary/" aria-current="page" data-i="nav.diary">Dev Diary</a>
+    <a href="/#perusahaan" data-i="nav.company">Perusahaan</a>
+    <a href="/#tim" data-i="nav.team">Tim</a>
+    <a href="/#kabar" data-i="nav.news">Kabar</a>
+  </nav>
+
+  <div class="tools">
+    <div class="lang" role="group" aria-label="Bahasa / Language">
+      <button type="button" data-lang="id" aria-pressed="true">ID</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <a class="ig" href="https://www.instagram.com/fictnation_official/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor"/></svg>
+    </a>
+    <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu" data-i-label="nav.menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+<section class="page-hero" aria-labelledby="e-title">
+  <img class="hero-art" src="/assets/img/hero-map.webp" width="1600" height="900" alt="" aria-hidden="true" fetchpriority="high">
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-in">
+    <p class="entry-kicker"><a href="/devdiary/" data-i="e.back.short">Dev Diary</a> <span aria-hidden="true">·</span> <span data-i="d.e1.no">Edisi 1</span></p>
+    <h1 id="e-title" data-i="e1.title">Hari pertama menuju Beta 2</h1>
+    <p class="entry-date">
+      <span data-i="e.pub">Diterbitkan</span>
+      <time datetime="2026-12-19" data-i="d.e1.date">Sabtu, 19 Desember 2026</time>
+      <span aria-hidden="true">·</span>
+      <span data-i="e.by">Tim FictNation</span>
+    </p>
+  </div>
+</section>
+
+<div class="doc wrap">
+
+  <aside class="toc" aria-label="Daftar isi halaman" data-i-label="g.tocl">
+    <details class="toc-box" id="tocBox" open>
+      <summary data-i="g.toc.t">Di halaman ini</summary>
+      <ol>
+      <li><a href="#pembuka" data-i="e1.t1">Beta 1 selesai, Beta 2 dimulai</a></li>
+      <li><a href="#langkah-pertama" data-i="e1.t2">Langkah pertama yang menuntun</a></li>
+      <li><a href="#stok" data-i="e1.t3">Satu angka untuk setiap barang</a></li>
+      <li><a href="#wilayah" data-i="e1.t4">Peta wilayah yang lebih rinci</a></li>
+      <li><a href="#aturan" data-i="e1.t5">Kebijakan buatan pemain</a></li>
+      <li><a href="#lainnya" data-i="e1.t6">Yang juga dikerjakan</a></li>
+      <li><a href="#dunia-lama" data-i="e1.t7">Menjaga yang sudah ada</a></li>
+      <li><a href="#berikutnya" data-i="e1.t8">Berikutnya</a></li>
+      </ol>
+    </details>
+  </aside>
+
+  <div class="doc-body">
+
+    <section class="blk" id="pembuka" aria-labelledby="e1-s1">
+      <h2 id="e1-s1" data-i="e1.s1.h">Beta 1 selesai, Beta 2 dimulai</h2>
+      <p class="big" data-i="e1.s1.p1">Beta test pertama FictNation 1900 ditutup pada 18 Desember 2026. Terima kasih kepada semua pemain yang ikut bermain, mengisi survei, dan melaporkan masalah.</p>
+      <div class="copy entry-copy">
+        <p data-i="e1.s1.p2">Jawaban kalian menjadi dasar rancangan update besar berikutnya. Mulai hari ini kami membangunnya untuk Beta 2, yang dibuka pada 28 Desember 2026 untuk komunitas, lewat web dan Google Play.</p>
+        <p data-i="e1.s1.p3">Pekerjaannya kami bagi menjadi sembilan bagian yang berjalan bersamaan: mesin game, uang dan ekonomi, industri dan logistik, wilayah dan militer, masyarakat, politik, diplomasi, tampilan dan AI, serta aplikasi. Hari pertama diisi dengan fondasi, yaitu bagian yang nanti dipakai oleh semua bagian lain.</p>
+      </div>
+    </section>
+
+    <section class="blk" id="langkah-pertama" aria-labelledby="e1-s2">
+      <h2 id="e1-s2" data-i="e1.s2.h">Langkah pertama yang menuntun</h2>
+      <div class="copy entry-copy">
+        <p data-i="e1.s2.p1">Di Beta 1, hanya 8 dari 34 pemain yang menyelesaikan Langkah Pertama. Banyak yang bingung harus mulai dari mana, karena sistemnya banyak dan tidak ada yang menunjukkan jalan.</p>
+        <p data-i="e1.s2.p2">Sekarang sesi pertama negara baru dipandu tiga langkah yang menghasilkan satu rantai produksi yang benar-benar jalan: mulai membangun sumber bahan, membuat bangunan itu berproduksi, lalu melihat hasil pertamanya dipakai atau terjual.</p>
+        <p data-i="e1.s2.p3">Setiap langkah punya tombol Kerjakan yang langsung membuka tempat yang tepat. Kalau sebuah langkah tertahan, kartunya menyebut sebabnya, misalnya bangunan yang masih dibangun.</p>
+      </div>
+      <figure class="shotfig entry-fig"><img src="/assets/img/devdiary/2026-12-19-langkah-pertama.webp" width="1600" height="900" loading="lazy" alt="Peta Pulau Jawa dengan negara baru Republik Nusantara. Di kiri ada kartu Langkah Pertama berisi langkah Mulai membangun sumber bahan dan tombol Kerjakan." data-i-alt="e1.f1.alt"><figcaption data-i="e1.f1.cap">Kartu Langkah Pertama di PC, pada negara uji di Pulau Jawa. Versi pengembangan.</figcaption></figure>
+      <figure class="shotfig entry-fig entry-fig-hp"><img src="/assets/img/devdiary/2026-12-19-langkah-pertama-hp.webp" width="600" height="1298" loading="lazy" alt="Tampilan HP. Di bawah peta ada kartu Langkah Berikutnya dengan tombol Kerjakan." data-i-alt="e1.f2.alt"><figcaption data-i="e1.f2.cap">Langkah yang sama di HP, sebagai kartu di bawah peta.</figcaption></figure>
+    </section>
+
+    <section class="blk" id="stok" aria-labelledby="e1-s3">
+      <h2 id="e1-s3" data-i="e1.s3.h">Satu angka untuk setiap barang</h2>
+      <div class="copy entry-copy">
+        <p data-i="e1.s3.p1">Sebelumnya stok sebuah barang terbagi di banyak tempat, dan sebagian masih di perjalanan. Akibatnya pertanyaan sederhana sulit dijawab: barang ini ada berapa, dan kapan yang kurang akan sampai?</p>
+        <p data-i="e1.s3.p2">Sekarang setiap barang punya satu angka stok untuk seluruh negara. Tempat yang kekurangan diberi keterangan kapan barangnya tiba, misalnya "sampai dalam 3 hari", atau keterangan bahwa barang itu memang tidak ada di negaramu.</p>
+        <p data-i="e1.s3.p3">Perkiraan waktu tiba ini kami uji pada 502 kasus, dan semuanya meleset paling banyak dua hari. Tampilannya masih dirapikan.</p>
+      </div>
+    </section>
+
+    <section class="blk" id="wilayah" aria-labelledby="e1-s4">
+      <h2 id="e1-s4" data-i="e1.s4.h">Peta wilayah yang lebih rinci</h2>
+      <div class="two">
+        <div class="copy">
+          <p data-i="e1.s4.p1">Provinsi tetap menjadi dasar peta. Di bawahnya sekarang ada 2.191 petak batas yang mengikuti garis negara di dunia nyata.</p>
+          <p data-i="e1.s4.p2">Dengan petak ini, batas negara tidak harus selalu sama dengan batas provinsi. Satu provinsi bisa terbagi di antara dua negara, dan wilayah bisa berpindah sebagian, misalnya lewat perjanjian.</p>
+          <p data-i="e1.s4.p3">Saat ini petak baru ada sebagai data. Garis batas tahun 1900 dan tampilannya di peta dikerjakan di tahap berikutnya.</p>
+        </div>
+        <figure class="shotfig"><img src="/assets/img/devdiary/2026-12-19-petak-batas.webp" width="1200" height="900" loading="lazy" alt="Peta Eropa. Warna menunjukkan negara, garis tipis menunjukkan petak batas, dan garis emas menunjukkan batas provinsi." data-i-alt="e1.f3.alt"><figcaption data-i="e1.f3.cap">Petak batas di Eropa. Warna adalah negara, garis tipis adalah petak, garis emas adalah provinsi. Digambar dari data, bukan dari dalam game.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="blk" id="aturan" aria-labelledby="e1-s5">
+      <h2 id="e1-s5" data-i="e1.s5.h">Kebijakan buatan pemain</h2>
+      <div class="copy entry-copy">
+        <p data-i="e1.s5.p1">Kami juga membangun mesin untuk kebijakan buatan pemain. Kamu menyusun sampai tiga kebijakan dalam bentuk kalimat: Kalau sesuatu terjadi, Maka lakukan ini, Dibayar dari sini, Sampai batas tertentu. Negaramu menjalankannya sendiri sekali sehari.</p>
+        <p data-i="e1.s5.p2">Setiap kebijakan wajib punya batas uang, jadi tidak ada kebijakan yang bisa menguras kas tanpa kamu sadari.</p>
+        <p data-i="e1.s5.p3">Mesin ini akan dipakai oleh banyak sistem baru di Beta 2, dari perdagangan sampai lembaga antarnegara. Layarnya menyusul.</p>
+      </div>
+    </section>
+
+    <section class="blk" id="lainnya" aria-labelledby="e1-s6">
+      <h2 id="e1-s6" data-i="e1.s6.h">Yang juga dikerjakan hari ini</h2>
+      <p data-i="e1.s6.p">Untuk tiga sistem pertama di bawah, mesinnya sudah selesai dan layarnya dibuat di hari-hari berikutnya.</p>
+      <dl class="qa">
+        <div><dt data-i="e1.s6.k1">Utang</dt><dd data-i="e1.s6.v1">Utang negara bisa dibayar 25%, 50%, atau semuanya, atau dicicil otomatis dari sisa harian.</dd></div>
+        <div><dt data-i="e1.s6.k2">Janji politik</dt><dd data-i="e1.s6.v2">Kabinet menawarkan tiga janji berupa tindakan nyata. Kamu memilih satu, dan janji itu dianggap tepat saat tindakannya selesai.</dd></div>
+        <div><dt data-i="e1.s6.k3">Kebutuhan pokok</dt><dd data-i="e1.s6.v3">Kartu yang menyebut berapa yang masih kurang, berapa pabrik yang bisa menutupnya, dan bahan apa yang diperlukan.</dd></div>
+        <div><dt data-i="e1.s6.k4">Layar baru</dt><dd data-i="e1.s6.v4">Satu bentuk layar untuk semua sistem baru, sama di PC dan HP: apa itu, angkanya, dan apa yang bisa kamu lakukan.</dd></div>
+        <div><dt data-i="e1.s6.k5">Aplikasi Android</dt><dd data-i="e1.s6.v5">Aplikasi diperbarui ke Android 16, termasuk tombol kembali yang baru, untuk pengujian di Google Play.</dd></div>
+      </dl>
+      <figure class="shotfig entry-fig"><img src="/assets/img/devdiary/2026-12-19-layar-baru.webp" width="1600" height="900" loading="lazy" alt="Panel di kanan layar berjudul Utang (contoh), berisi jumlah utang, bunga per hari, daftar pemberi pinjaman, dan tombol Bayar 25%." data-i-alt="e1.f4.alt"><figcaption data-i="e1.f4.cap">Bentuk layar baru, di sini dengan contoh layar utang. Angka di dalamnya contoh, bukan dari permainan.</figcaption></figure>
+    </section>
+
+    <section class="blk" id="dunia-lama" aria-labelledby="e1-s7">
+      <h2 id="e1-s7" data-i="e1.s7.h">Menjaga yang sudah ada</h2>
+      <div class="copy entry-copy">
+        <p data-i="e1.s7.p1">Setiap sistem baru bisa dinyalakan atau dimatikan per dunia. Saat dimatikan, permainan harus berjalan persis seperti sebelumnya.</p>
+        <p data-i="e1.s7.p2">Kami mengujinya dengan menjalankan ulang salinan dunia Beta 1 dengan semua sistem baru dimatikan. Hasilnya sama persis dengan sebelum perubahan. Dunia uji dengan semua sistem baru menyala juga berjalan 30 hari dalam game tanpa masalah, dan semua uji otomatis lulus.</p>
+      </div>
+    </section>
+
+    <section class="blk" id="berikutnya" aria-labelledby="e1-s8">
+      <h2 id="e1-s8" data-i="e1.s8.h">Berikutnya</h2>
+      <div class="copy entry-copy">
+        <p data-i="e1.s8.p1">Hari-hari berikutnya kami mengerjakan bagian yang lebih besar: kurs mata uang, parlemen, perjanjian antarnegara, militer, dan AI yang bereaksi terhadap semua itu.</p>
+        <p data-i="e1.s8.p2">Beta 2 dibuka pada 28 Desember 2026. Jadwal ini bisa bergeser kalau ada kendala, dan setiap perubahan akan kami umumkan. Sampai jumpa di catatan berikutnya.</p>
+      </div>
+      <div class="entry-end">
+        <a class="btn btn-line" href="/devdiary/" data-i="e.back">Semua catatan dev diary</a>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <img src="/assets/img/fn-logo.webp" alt="" width="64" height="63" loading="lazy">
+      <p><strong>FictNation Corporation</strong><span data-i="foot.line">Pengembang game FictNation 1900.</span></p>
+    </div>
+    <nav aria-label="Game" data-i-label="foot.c1">
+      <h3 data-i="foot.c1">Game</h3>
+      <a href="/#game" data-i="foot.l1">Game kami</a>
+      <a href="/game/" data-i="foot.l2">Tentang game</a>
+      <a href="/devdiary/" data-i="foot.l6">Dev Diary</a>
+    </nav>
+    <nav aria-label="Perusahaan" data-i-label="foot.c2">
+      <h3 data-i="foot.c2">Perusahaan</h3>
+      <a href="/#perusahaan" data-i="foot.l4">Tentang kami</a>
+      <a href="/#tim" data-i="foot.l5">Tim</a>
+    </nav>
+    <nav aria-label="Ikuti" data-i-label="foot.c3">
+      <h3 data-i="foot.c3">Ikuti</h3>
+      <a href="https://www.instagram.com/fictnation_official/" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+  </div>
+  <div class="wrap foot-small">
+    <p data-i="foot.dev">FictNation 1900 belum dirilis. Tangkapan layar berasal dari versi pengembangan.</p>
+    <p data-i="foot.map">Data peta: Natural Earth, Copernicus DEM (DLR, Airbus DS), dan ESA WorldCover 2021 (CC BY 4.0).</p>
+    <p>© 2026 FictNation Corporation</p>
+  </div>
+</footer>
+
+<script src="/js/i18n.js"></script>
+<script src="/js/main.js"></script>
+</body>
+</html>
