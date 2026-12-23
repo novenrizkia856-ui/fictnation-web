@@ -403,7 +403,7 @@ window.FN_EN = {
   "e5.s9.k4": "Stuck on day 151",
   "e5.s9.v4": "One Ottoman test world stopped on day 151, because a factory asked for more goods than its warehouse held. Factories now adjust their output, and the same world runs all 365 days.",
   "e5.s10.p1": "The World Paper, the world market, treaties with clauses, your own laws and the new military rules are still switched off. The military waits for peace treaties, and treaties wait for AI countries that can judge and sign them properly.",
-  "e5.s10.p2": "Today's second merge, which holds the AI countries' answers, is still being tested as we write this. Two phone display tests failed and we are fixing them. We are also still speeding up the server for worlds with 60 players, and we have not tested the iPhone view.",
+  "e5.s10.p2": "Today's second merge, which holds the AI countries' answers, is still being tested as we write this. Some phone display tests failed and we are fixing them. We are also still speeding up the server for worlds with 60 players, and we have not tested the iPhone view.",
   "e5.s11.p1": "Next: AI countries that answer treaties and peace offers, front lines in war, and a cabinet of six ministers. Each minister has a name and brings one policy.",
   "e5.s11.p2": "Beta 2 is still planned to open on 28 December 2026, and we will announce any change to the date. Which city would you like to watch grow first? Tell us in the community.",
   "e5.s1.h": "A world that looks alive",
