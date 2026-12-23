@@ -79,7 +79,9 @@ Live domain: https://fictnationcorp.bitevacapital.id/
 - Only show features that exist in the game. Screenshots are from the development build and are labelled as such.
 - Do not compare the game with other titles on this site. Positioning rules live in
   `D:\fictnation-office\02-riset-pemain-dan-pasar\target-pasar\README.md`.
-- No pricing or business model claims until the owner confirms them.
+- Business model (owner, 23 Dec 2026): Lite on Android is free with ads, PC is bought once, joining multiplayer is free and only the server renter pays.
+  Never state a price, a store name, or a release date until the owner locks them.
+- Features that are not on yet carry the label "Datang bertahap mulai Beta 2". Remove it once they are live.
 - Instagram: https://www.instagram.com/fictnation_official/
 
 ## Credits
