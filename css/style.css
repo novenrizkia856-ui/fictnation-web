@@ -467,3 +467,13 @@ main { padding-top: var(--nav-h); }
 @media (min-width: 800px) { .modes-grid.three { grid-template-columns: repeat(3, 1fr); gap: var(--pad); } }
 .rules .copy h2 { margin-top: 1rem; }
 .rules .modes-list { margin-top: 1.6rem; }
+
+/* Halaman game: pembeda dan contoh mekanik */
+.blk .sub-h { margin-top: 2.4rem; font: 700 1.5rem/1.2 var(--serif); }
+.sub-h + .steps { margin-top: 1rem; }
+.blk > .modes-list { max-width: 46rem; margin-top: 1.6rem; }
+.modes-list dd { margin-top: .2rem; }
+.beda .mode p + p { color: #f3eedd; }
+#beda .modes-grid.three .mode p + p { color: #f3eedd; }
+#pemain > .modes-list + .fit { margin-top: 2.6rem; }
+.principles li { align-content: start; }
