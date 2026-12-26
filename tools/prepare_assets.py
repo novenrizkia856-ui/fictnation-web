@@ -1,14 +1,16 @@
-"""Rebuild assets/img from the FictNation source folders.
+"""Rebuild the brand files and screenshots in assets/img from their sources.
 
 Run with: python -I tools/prepare_assets.py
 Sources live outside this repo (game repo and office folder), so the
 optimised results are committed and this script is only for refreshing them.
+Give a changed picture a new file name: browsers and chat apps keep the old one.
 """
 from pathlib import Path
 from PIL import Image
 
 GAME = Path(r"D:/FictNation1900/web/assets")
-SHOTS = Path(r"D:/fictnation-office/06-promosi-dan-media/screenshot")
+LOGO = Path(r"D:/fictnation-office/06-promosi-dan-media/logo")
+SHOTS = Path(r"D:/fictnation-office/06-promosi-dan-media/screenshot/situs-2026-12-26")
 OUT = Path(__file__).resolve().parent.parent / "assets" / "img"
 OUT.mkdir(parents=True, exist_ok=True)
 
@@ -16,35 +18,63 @@ OUT.mkdir(parents=True, exist_ok=True)
 def webp(src, name, width=None, quality=82, crop=None):
     im = Image.open(src)
     if crop:
-        im = im.crop(crop(im))
-    if width and im.width > width:
+        im = im.crop(crop)
+    if width and im.width != width:
         im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
     im.save(OUT / name, "WEBP", quality=quality, method=6)
     print(name, im.size, (OUT / name).stat().st_size // 1024, "KB")
 
 
-# Brand and painted art from the game repo
-webp(GAME / "brand/fictnation-logo.webp", "fn-logo.webp", 360, 90)
+def emblem():
+    """The FN mark without its long side lines, which vanish at header size."""
+    im = Image.open(LOGO / "logo-fn-emas-transparan.png").convert("RGBA").crop((118, 0, 682, 600))
+    a = im.getchannel("A")
+    px = a.load()
+    for x in range(im.width):
+        edge = min(x, im.width - 1 - x)
+        if edge < 26:
+            for y in range(im.height):
+                px[x, y] = px[x, y] * edge // 26
+    im.putalpha(a)
+    return im
+
+
+# Brand
+mark = emblem()
+small = mark.resize((360, round(360 * mark.height / mark.width)), Image.LANCZOS)
+small.save(OUT / "fn-emblem.webp", "WEBP", quality=92, method=6)
+print("fn-emblem.webp", small.size)
+Image.open(GAME / "brand/icon-64.png").save(OUT / "fn-icon-64.png")
+Image.open(GAME / "brand/icon-180.png").save(OUT / "fn-icon-180.png")
+
+# Link preview: the old picture with the new mark in place of the old one
+og = Image.open(OUT / "og-image.jpg").convert("RGB")
+patch = og.crop((200, 60, 330, 200))
+og.paste(patch.resize((130, 140)), (66, 60))
+m = mark.resize((round(132 * mark.width / mark.height), 132), Image.LANCZOS)
+og.paste(m, (64, 58), m)
+og.save(OUT / "fn-preview.jpg", quality=90)
+
+# Painted art still used by the game
 webp(GAME / "command-room/diplomatic-seal-v1.webp", "seal.webp", 320, 90)
 webp(GAME / "command-room/harbor-1900.webp", "harbor-1900.webp", 1536, 80)
 webp(GAME / "platform/observatory-v1.webp", "hero-observatory.webp", 1672, 82)
 webp(GAME / "nation-news/warehouse-800.webp", "art-ekonomi.webp", 800, 84)
 webp(GAME / "nation-news/harbor-800.webp", "art-krisis.webp", 800, 84)
 webp(GAME / "nation-news/delegation-800.webp", "art-politik.webp", 800, 84)
-Image.open(GAME / "brand/icon-64.png").save(OUT / "icon-64.png")
-Image.open(GAME / "brand/icon-180.png").save(OUT / "icon-180.png")
 
-# Screenshots of the development build
-webp(SHOTS / "peta-25d-2026-12-05/1-eropa.png", "hero-map.webp", 1600, 86)
-# The source frame carries a red build label in its top left corner, so the top strip is cropped away.
-webp(SHOTS / "peta-25d-p2/f-Berlin.png", "shot-kota.webp", 1600, 80, crop=lambda im: (0, 104, im.width, im.height))
-webp(SHOTS / "ui-2026-12-04/02-pc-ekonomi.png", "shot-ekonomi.webp", 1800, 80)
-webp(SHOTS / "ui-2026-12-04/03-pc-bangun.png", "shot-bangun.webp", 1800, 80)
-webp(SHOTS / "ui-2026-12-04/07-pc-politik-keputusan.png", "shot-politik.webp", 1800, 78)
-webp(SHOTS / "kabar-2026-12-05/pc-1-letter.png", "shot-kabar.webp", 1600, 80)
-webp(SHOTS / "ui-2026-12-04/08-hp-ringkasan.png", "shot-hp.webp", 720, 80)
-webp(SHOTS / "peta-25d-optimasi/game-pc-default.png", "shot-peta.webp", 1600, 80)
-webp(SHOTS / "ui-2026-12-04/04-pc-warga.png", "shot-warga.webp", 1800, 78)
-webp(SHOTS / "ui-2026-12-04/05-pc-militer.png", "shot-militer.webp", 1800, 78)
-webp(SHOTS / "ui-2026-12-04/06-pc-politik-ringkasan.png", "shot-politik-ringkasan.webp", 1800, 78)
-webp(SHOTS / "singleplayer-lobi/lobi-awal.png", "shot-lobi.webp", 1360, 80)
+# Screenshots of the development build, paper look (25 and 26 December 2026)
+WIDE = (0, 0, 1920, 1080)
+webp(SHOTS / "kota.png", "game-kota.webp", 1600, 80, WIDE)
+webp(SHOTS / "ekonomi.png", "game-ekonomi.webp", 1600, 82, WIDE)
+webp(SHOTS / "bangun.png", "game-bangun.webp", 1600, 82, WIDE)
+webp(SHOTS / "pasar.png", "game-pasar.webp", 1600, 82, WIDE)
+webp(SHOTS / "wilayah.png", "game-wilayah.webp", 1600, 80, WIDE)
+webp(SHOTS / "dunia.png", "game-dunia.webp", 1600, 80, WIDE)
+webp(SHOTS / "kabar.png", "game-kabar.webp", 1600, 80)
+webp(SHOTS / "warga.jpg", "game-warga.webp", None, 84)
+webp(SHOTS / "militer.jpg", "game-militer.webp", None, 84)
+webp(SHOTS / "pilih-negara.jpg", "game-pilih-negara.webp", None, 84)
+webp(SHOTS / "menteri-en.png", "game-menteri.webp", None, 84)
+webp(SHOTS / "lembaga-en.png", "game-lembaga.webp", None, 84)
+webp(SHOTS / "hp.jpg", "game-hp.webp", 720, 84)
