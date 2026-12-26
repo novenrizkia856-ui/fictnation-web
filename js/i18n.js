@@ -2,8 +2,8 @@
    Every data-i, data-i-alt and data-i-label key in the page needs an entry here
    (run `node tools/check-i18n.mjs` to verify). */
 window.FN_EN = {
-  "meta.title": "FictNation Corporation | Game developer of FictNation 1900",
-  "meta.desc": "FictNation Corporation develops FictNation 1900, a nation-building strategy game set on the world map of 1900. Build your country from one province into a superpower. In development.",
+  "meta.title": "FictNation Corporation | Game developer of FictNation: 20th Century",
+  "meta.desc": "FictNation Corporation develops FictNation: 20th Century, a nation-building strategy game set on the world map of 1900. Build your country from one province into a superpower. In development.",
 
   "skip": "Skip to content",
   "nav.aria": "Main menu",
@@ -115,7 +115,7 @@ window.FN_EN = {
   "chain.war": "Go to war",
 
   "co.h2": "We make games about leading a country.",
-  "co.p1": "FictNation Corporation develops the FictNation game. Our team was founded on 28 November 2026. We focus on making the game and introducing it to players. Right now we are working on one game: FictNation 1900.",
+  "co.p1": "FictNation Corporation develops the FictNation game. Our team was founded on 28 November 2026. We focus on making the game and introducing it to players. Right now we are working on one game, FictNation: 20th Century.",
   "co.p2": "We like strategy where cause and effect can be understood. Players should be able to trace why their country is starving, on strike, or thriving.",
   "co.box": "Company facts",
   "co.k1": "Name",
@@ -145,7 +145,7 @@ window.FN_EN = {
   "fol.h": "Follow the progress of FictNation.",
   "fol.p": "We announce every update on Instagram. That is where you will hear first when there is release news.",
 
-  "foot.line": "Game developer of FictNation 1900.",
+  "foot.line": "Game developer of FictNation: 20th Century.",
   "foot.c1": "Game",
   "foot.l1": "Our game",
   "foot.l2": "About the game",
@@ -154,7 +154,7 @@ window.FN_EN = {
   "foot.l4": "About us",
   "foot.l5": "Team",
   "foot.c3": "Follow",
-  "foot.dev": "FictNation 1900 is not released yet. Screenshots come from the development build.",
+  "foot.dev": "FictNation: 20th Century is not released yet. Screenshots come from the development build.",
   "foot.map": "Map data: Natural Earth, Copernicus DEM (DLR, Airbus DS), and ESA WorldCover 2021 (CC BY 4.0).",
 
   /* game page */
@@ -321,14 +321,14 @@ window.FN_EN = {
   "gl8.v": "How far your people recognize and accept your rule.",
   "gl9.k": "2D and 2.5D map",
   "gl9.v": "2D is a flat map like an atlas. 2.5D is a map with depth, relief, and buildings.",
-  "g.meta.title": "About FictNation 1900: what is in the game, how it plays, and its systems",
-  "g.meta.desc": "The full guide to FictNation 1900, a strategy game about leading a country on the world map of 1900: economy, crises, politics, logistics, diplomacy, how it plays, and devices. In development.",
-  "g.h1": "About FictNation 1900",
+  "g.meta.title": "About FictNation: 20th Century, what is in the game, how it plays, and its systems",
+  "g.meta.desc": "The full guide to FictNation: 20th Century, a strategy game about leading a country on the world map of 1900: economy, crises, politics, logistics, diplomacy, how it plays, and devices. In development.",
+  "g.h1": "About FictNation: 20th Century",
   "g.lede": "Everything you need to know about the game, from its world to how it plays.",
   "g.status": "In development. Beta 2 opens on 28 December 2026 for the community.",
   "g.toc.t": "On this page",
   "s1.h": "The short version",
-  "s1.p": "FictNation 1900 is a strategy game about leading a country on the world map of 1900. You start small and grow into a world power.",
+  "s1.p": "FictNation: 20th Century is a strategy game about leading a country on the world map of 1900. You start small and grow into a world power.",
   "s2.h": "The world at the start of the industrial age",
   "s2.p1": "The game starts on 1 January 1900. Railways, factories, and ports are changing the world while old empires begin to wobble.",
   "s2.p2": "The map is the real world, with real mountains, forests, deserts, and coastlines.",
@@ -361,10 +361,10 @@ window.FN_EN = {
 
   "nav.diary": "Dev Diary",
   "foot.l6": "Dev Diary",
-  "d.meta.title": "FictNation 1900 Dev Diary: progress notes from the development team | FictNation Corporation",
-  "d.meta.desc": "Progress notes on FictNation 1900 from the development team, newest first. Every note carries its publication date.",
+  "d.meta.title": "FictNation: 20th Century Dev Diary, progress notes from the development team | FictNation Corporation",
+  "d.meta.desc": "Progress notes on FictNation: 20th Century from the development team, newest first. Every note carries its publication date.",
   "d.h1": "Dev Diary",
-  "d.lede": "Progress notes on FictNation 1900, straight from the development team. Every note carries its publication date, and the newest is always at the top.",
+  "d.lede": "Progress notes on FictNation: 20th Century, straight from the development team. Every note carries its publication date, and the newest is always at the top.",
   "d.list": "All notes",
   "d.e6.no": "Issue 6",
   "d.e6.date": "Friday, 25 December 2026",

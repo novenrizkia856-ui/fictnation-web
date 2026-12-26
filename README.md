@@ -1,6 +1,6 @@
 # FictNation Corporation website
 
-Company site for FictNation Corporation (FN Corp), game developer of **FictNation 1900**.
+Company site for FictNation Corporation (FN Corp), game developer of **FictNation: 20th Century**.
 The game is not released, so the site is view only: no download links, no accounts.
 
 Static HTML, CSS, and vanilla JavaScript. No build step.
