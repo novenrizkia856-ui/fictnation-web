@@ -477,3 +477,10 @@ main { padding-top: var(--nav-h); }
 #beda .modes-grid.three .mode p + p { color: #f3eedd; }
 #pemain > .modes-list + .fit { margin-top: 2.6rem; }
 .principles li { align-content: start; }
+
+/* ---------- How it works: a label says what is playable now ---------- */
+.ck-status { margin-top: .9rem; }
+.ck-status + .big, .ck-status + .copy { margin-top: 1.2rem; }
+.ck-sebagian .pill { border-style: dashed; }
+.ck-dirancang .pill { border-style: dashed; color: var(--mute); border-color: var(--mute); }
+.entry-end { display: flex; flex-wrap: wrap; gap: 1rem; }
