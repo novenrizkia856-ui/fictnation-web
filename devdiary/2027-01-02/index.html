@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="id" data-meta="e9.meta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dev Diary #9, 2 Januari 2027: Lima hari Beta 2: kalian melapor, kami membongkar mesinnya | FictNation Corporation</title>
+<meta name="description" content="Perkembangan FictNation sejauh ini: laporan dan saran pemain Beta 2, bug yang ditemukan, dan penjelasan teknis di balik perbaikannya.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0a1216">
+<link rel="canonical" href="https://fictnationcorp.bitevacapital.id/devdiary/2027-01-02/">
+<meta property="og:site_name" content="FictNation Corporation">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fictnationcorp.bitevacapital.id/devdiary/2027-01-02/">
+<meta property="og:title" content="Dev Diary #9: Lima hari Beta 2: kalian melapor, kami membongkar mesinnya">
+<meta property="og:description" content="Perkembangan FictNation sejauh ini: laporan dan saran pemain Beta 2, bug yang ditemukan, dan penjelasan teknis di balik perbaikannya.">
+<meta property="og:image" content="https://fictnationcorp.bitevacapital.id/assets/img/devdiary/2027-01-02-sampul.webp">
+<meta property="article:published_time" content="2027-01-02">
+<meta property="og:locale" content="id_ID">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dev Diary #9: Lima hari Beta 2: kalian melapor, kami membongkar mesinnya">
+<meta name="twitter:description" content="Perkembangan FictNation sejauh ini: laporan dan saran pemain Beta 2, bug yang ditemukan, dan penjelasan teknis di balik perbaikannya.">
+<meta name="twitter:image" content="https://fictnationcorp.bitevacapital.id/assets/img/devdiary/2027-01-02-sampul.webp">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://fictnationcorp.bitevacapital.id/devdiary/2027-01-02/#post", "headline": "Lima hari Beta 2: kalian melapor, kami membongkar mesinnya", "url": "https://fictnationcorp.bitevacapital.id/devdiary/2027-01-02/", "datePublished": "2027-01-02", "dateModified": "2027-01-02", "inLanguage": "id", "image": "https://fictnationcorp.bitevacapital.id/assets/img/devdiary/2027-01-02-sampul.webp", "author": {"@id": "https://fictnationcorp.bitevacapital.id/#org"}, "publisher": {"@id": "https://fictnationcorp.bitevacapital.id/#org"}, "isPartOf": {"@id": "https://fictnationcorp.bitevacapital.id/devdiary/#blog"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "FictNation Corporation", "item": "https://fictnationcorp.bitevacapital.id/"}, {"@type": "ListItem", "position": 2, "name": "Dev Diary", "item": "https://fictnationcorp.bitevacapital.id/devdiary/"}, {"@type": "ListItem", "position": 3, "name": "Lima hari Beta 2: kalian melapor, kami membongkar mesinnya", "item": "https://fictnationcorp.bitevacapital.id/devdiary/2027-01-02/"}]}]}</script>
+<link rel="icon" href="/assets/img/fn-icon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/fn-icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="doc-page">
+
+<a class="skip" href="#pembuka" data-i="skip">Langsung ke isi</a>
+
+<header class="nav" id="nav">
+  <a class="logo" href="/" aria-label="FictNation Corporation">
+    <img src="/assets/img/fn-emblem.webp" alt="" width="48" height="51">
+    <span>FictNation</span>
+  </a>
+
+  <nav class="menu" id="menu" aria-label="Menu utama" data-i-label="nav.aria">
+    <a href="/game/" data-i="nav.game">Game</a>
+    <a href="/devdiary/" aria-current="page" data-i="nav.diary">Dev Diary</a>
+    <a href="/#perusahaan" data-i="nav.company">Perusahaan</a>
+    <a href="/#tim" data-i="nav.team">Tim</a>
+    <a href="/#kabar" data-i="nav.news">Kabar</a>
+  </nav>
+
+  <div class="tools">
+    <div class="lang" role="group" aria-label="Bahasa / Language">
+      <button type="button" data-lang="id" aria-pressed="true">ID</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <a class="ig" href="https://www.instagram.com/fictnation_official/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor"/></svg>
+    </a>
+    <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu" data-i-label="nav.menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+<section class="page-hero" aria-labelledby="e-title">
+  <img class="hero-art" src="/assets/img/hero-map.webp" width="1600" height="900" alt="" aria-hidden="true" fetchpriority="high">
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-in">
+    <p class="entry-kicker"><a href="/devdiary/" data-i="e.back.short">Dev Diary</a> <span aria-hidden="true">·</span> <span data-i="d.e9.no">Edisi 9</span></p>
+    <h1 id="e-title" data-i="e9.title">Lima hari Beta 2: kalian melapor, kami membongkar mesinnya</h1>
+    <p class="entry-date">
+      <span data-i="e.pub">Diterbitkan</span>
+      <time datetime="2027-01-02" data-i="d.e9.date">Sabtu, 2 Januari 2027</time>
+      <span aria-hidden="true">·</span>
+      <span data-i="e.by">Tim FictNation</span>
+    </p>
+  </div>
+</section>
+
+<div class="doc wrap">
+
+  <aside class="toc" aria-label="Daftar isi halaman" data-i-label="g.tocl">
+    <details class="toc-box" id="tocBox" open>
+      <summary data-i="g.toc.t">Di halaman ini</summary>
+      <ol>
+      <li><a href="#pembuka" data-i="e9.t1">Lima hari, banyak laporan</a></li>
+      <li><a href="#perjalanan" data-i="e9.t2">Perjalanan sejauh ini</a></li>
+      <li><a href="#kalian-bilang" data-i="e9.t3">Kalian bilang, kami kerjakan</a></li>
+      <li><a href="#pabrik" data-i="e9.t4">Kenapa pabrik berhenti</a></li>
+      <li><a href="#dagang" data-i="e9.t5">Dagang dan kiriman</a></li>
+      <li><a href="#perang" data-i="e9.t6">Perang dan waktu nyata</a></li>
+      <li><a href="#cerita-bug" data-i="e9.t7">Tiga bug yang mengajari kami</a></li>
+      <li><a href="#layar" data-i="e9.t8">Layar dan peta</a></li>
+      <li><a href="#cara-kerja" data-i="e9.t9">Bagaimana kami memperbaiki</a></li>
+      <li><a href="#salah-kami" data-i="e9.t10">Kesalahan kami</a></li>
+      <li><a href="#belum-beres" data-i="e9.t11">Yang belum beres</a></li>
+      <li><a href="#berikutnya" data-i="e9.t12">Berikutnya</a></li>
+      </ol>
+    </details>
+  </aside>
+
+  <div class="doc-body">
+
+    <section class="blk" id="pembuka" aria-labelledby="e9-s1">
+      <h2 id="e9-s1" data-i="e9.s1.h">Lima hari, banyak laporan</h2>
+      <p class="big" data-i="e9.s1.p1">Beta 2 sudah berjalan lima hari. Di dua dunia, 92 negara sekarang dipimpin pemain.</p>
+      <div class="copy entry-copy">
+        <p data-i="e9.s1.p2">Sejak 31 Desember, lebih dari 40 pembaruan sudah dipasang di dunia yang sedang kalian mainkan. Hampir semuanya berawal dari laporan kalian.</p>
+        <p data-i="e9.s1.p3">Catatan kali ini lebih teknis dari biasanya. Selain menulis apa yang diperbaiki, kami juga menjelaskan apa yang sebenarnya rusak dan kenapa.</p>
+      </div>
+    </section>
+
+    <section class="blk" id="perjalanan" aria-labelledby="e9-s2">
+      <h2 id="e9-s2" data-i="e9.s2.h">Perjalanan sejauh ini</h2>
+      <dl class="qa">
+        <div><dt data-i="e9.s2.k1">Beta 1, 11 sampai 18 Desember</dt><dd data-i="e9.s2.v1">Ekonomi dan pabrik paling kalian sukai. Tetapi 8 dari 12 pemain yang mengisi survei bingung harus mulai dari mana.</dd></div>
+        <div><dt data-i="e9.s2.k2">19 sampai 25 Desember</dt><dd data-i="e9.s2.v2">Kami membuat perjanjian buatan pemain, parlemen yang bisa menolak, papan kebutuhan, kurs, batas wilayah yang lebih halus, dan tampilan kertas.</dd></div>
+        <div><dt data-i="e9.s2.k3">28 Desember</dt><dd data-i="e9.s2.v3">Beta 2 dibuka di dua dunia dengan sebagian besar sistem itu menyala.</dd></div>
+        <div><dt data-i="e9.s2.k4">Sekarang</dt><dd data-i="e9.s2.v4">Kami berhenti menambah sistem baru, dan membetulkan yang sudah ada sampai bisa dipahami dan diandalkan.</dd></div>
+      </dl>
+    </section>
+
+    <section class="blk" id="kalian-bilang" aria-labelledby="e9-s3">
+      <h2 id="e9-s3" data-i="e9.s3.h">Kalian bilang, kami kerjakan</h2>
+      <dl class="qa">
+        <div><dt data-i="e9.s3.k1">"Pabrikku berhenti padahal bahannya banyak"</dt><dd data-i="e9.s3.v1">Ada beberapa penyebab sekaligus. Semuanya kami jelaskan di bagian berikutnya.</dd></div>
+        <div><dt data-i="e9.s3.k2">"Disuruh bangun jalan, padahal jalannya sudah ada"</dt><dd data-i="e9.s3.v2">Kartunya salah membaca sisa barang di lokasi jalan yang sudah dibongkar. Sekarang ia memeriksa jalannya dulu.</dd></div>
+        <div><dt data-i="e9.s3.k3">"Kota sudah kududuki, kapan jadi milikku?"</dt><dd data-i="e9.s3.v3">Sesudah 3 hari game, dan layar Perang menghitung mundurnya.</dd></div>
+        <div><dt data-i="e9.s3.k4">"Negara baruku tidak bisa merekrut pasukan"</dt><dd data-i="e9.s3.v4">Negara baru tertahan di 500 orang sampai tahun baru game. Sekarang jumlahnya dihitung sejak negara berdiri.</dd></div>
+        <div><dt data-i="e9.s3.k5">"Sekolah teknikku kurang pegawai, padahal penduduknya banyak"</dt><dd data-i="e9.s3.v5">Penyebabnya bukan penduduk, dan pesannya memang salah. Ceritanya ada di bawah.</dd></div>
+        <div><dt data-i="e9.s3.k6">"Panel di PC terlalu lebar"</dt><dd data-i="e9.s3.v6">Sekarang lebarnya sekitar seperempat layar, dan isinya ikut dirapatkan.</dd></div>
+      </dl>
+    </section>
+
+    <section class="blk" id="pabrik" aria-labelledby="e9-s4">
+      <h2 id="e9-s4" data-i="e9.s4.h">Kenapa pabrik berhenti</h2>
+      <div class="copy entry-copy">
+        <p data-i="e9.s4.p1">Ini laporan yang paling sering masuk. Dari luar gejalanya sama, tetapi di dalam mesin ada empat masalah yang berbeda.</p>
+      </div>
+      <dl class="qa">
+        <div><dt data-i="e9.s4.k1">Urutan yang tidak adil</dt><dd data-i="e9.s4.v1">Bahan dibagi menurut nomor urut pabrik. Pabrik di awal daftar selalu kebagian, dan yang di akhir bisa tidak pernah kebagian sama sekali. Sekarang pembagiannya bergiliran.</dd></div>
+        <div><dt data-i="e9.s4.k2">Jalan yang dikuasai satu pabrik</dt><dd data-i="e9.s4.v2">Di jalan yang sempit, satu pabrik raksasa bisa memakai semua tempat. Sekarang jalan dan pelabuhan dibagi menurut kebutuhan, jadi kebutuhan kecil tetap lewat.</dd></div>
+        <div><dt data-i="e9.s4.k3">Antrean yang penuh</dt><dd data-i="e9.s4.v3">Kiriman satu negara bisa memenuhi antrean satu dunia. Sekarang tiap negara punya batasnya sendiri.</dd></div>
+        <div><dt data-i="e9.s4.k4">Angka yang terlalu bagus</dt><dd data-i="e9.s4.v4">Angka "dibuat per hari" tadinya perkiraan, dan angka "dipakai" tidak menghitung pabrik yang berhenti. Sekarang kartunya memakai hasil nyata dan menulis kebutuhan sebenarnya.</dd></div>
+      </dl>
+      <div class="copy entry-copy">
+        <p data-i="e9.s4.p2">Kami mengukur mesinnya di salinan dunia yang sama selama 15 hari game. Di Dunia 2, pabrik yang hampir tidak menghasilkan turun dari 23,2% menjadi 14,5%. Di Dunia 1 turun dari 16,9% menjadi 14,7%, tetapi lebih banyak pabrik yang berjalan pelan karena jalannya belum cukup.</p>
+      </div>
+    </section>
+
+    <section class="blk" id="dagang" aria-labelledby="e9-s5">
+      <h2 id="e9-s5" data-i="e9.s5.h">Dagang dan kiriman</h2>
+      <dl class="qa">
+        <div><dt data-i="e9.s5.k1">Tawaran besar</dt><dd data-i="e9.s5.v1">Dulu ditolak kalau kapalnya tidak cukup sekaligus. Sekarang diterima, lalu dikirim bertahap.</dd></div>
+        <div><dt data-i="e9.s5.k2">Barang dan pembayaran</dt><dd data-i="e9.s5.v2">Ada kontrak yang mengirim barang tanpa dibayar. Sekarang keduanya satu paket: kalau salah satunya gagal, dua-duanya batal.</dd></div>
+        <div><dt data-i="e9.s5.k3">Jalur laut</dt><dd data-i="e9.s5.v3">Layar sekarang menyebut jalur laut dan pelabuhan yang dibutuhkan, juga untuk jarak jauh.</dd></div>
+        <div><dt data-i="e9.s5.k4">Izin lewat</dt><dd data-i="e9.s5.v4">Kalau kiriman tertahan di wilayah negara lain, pesannya menyebut negaranya, dan kamu bisa langsung meminta izin.</dd></div>
+      </dl>
+    </section>
+
+    <section class="blk" id="perang" aria-labelledby="e9-s6">
+      <h2 id="e9-s6" data-i="e9.s6.h">Perang dan waktu nyata</h2>
+      <div class="copy entry-copy">
+        <p data-i="e9.s6.p1">Kami memeriksa ulang semua aturan dengan satu pertanyaan: apa yang terjadi kalau pihak lain menolak, diam, atau pergi? Ternyata banyak yang menggantung selamanya.</p>
+      </div>
+      <dl class="qa">
+        <div><dt data-i="e9.s6.k1">Lawan yang menolak damai</dt><dd data-i="e9.s6.v1">Kota yang kamu duduki selama 3 hari game sekarang menjadi milikmu, walaupun lawan menolak. Ibu kota jatuh paling akhir.</dd></div>
+        <div><dt data-i="e9.s6.k2">Ibu kota</dt><dd data-i="e9.s6.v2">Di catatan edisi 7 kami menulis perlindungan 48 jam. Itu terlalu lama. Sekarang 25 menit nyata sejak perang dinyatakan.</dd></div>
+        <div><dt data-i="e9.s6.k3">Pemain yang pergi</dt><dd data-i="e9.s6.v3">Negara yang tidak dibuka selama 24 jam nyata bisa dikalahkan seperti negara lain, jadi tempatnya bisa dipakai pemain baru.</dd></div>
+        <div><dt data-i="e9.s6.k4">Undangan dan ajakan</dt><dd data-i="e9.s6.v4">Undangan proyek bersama tadinya hangus dalam 6 menit, dan ajakan aliansi tidak pernah hangus. Sekarang keduanya 25 menit.</dd></div>
+        <div><dt data-i="e9.s6.k5">Amunisi dan bahan bakar</dt><dd data-i="e9.s6.v5">Pasukan bisa kehabisan pasokan di samping gudang yang penuh. Sekarang mereka mengambil dari gudang tempat mereka berdiri.</dd></div>
+      </dl>
+    </section>
+
+    <section class="blk" id="cerita-bug" aria-labelledby="e9-s7">
+      <h2 id="e9-s7" data-i="e9.s7.h">Tiga bug yang mengajari kami</h2>
+      <dl class="qa">
+        <div><dt data-i="e9.s7.k1">Sekolah yang butuh lulusannya sendiri</dt><dd data-i="e9.s7.v1">Sekolah teknik mencetak teknisi, tetapi sekolahnya sendiri ikut membutuhkan teknisi. Negara yang kekurangan teknisi tidak akan pernah bisa keluar dari situ. Sesudah diperbaiki, sekolah yang macet di Dunia 2 turun dari 48 menjadi 12.</dd></div>
+        <div><dt data-i="e9.s7.k2">Gudang di kota yang direbut</dt><dd data-i="e9.s7.v2">Layanan umum mengambil barang dari kota yang sudah diduduki musuh. Mesin menolak karena barangnya tidak bisa dijangkau, lalu membatalkan seluruh hari itu, berulang-ulang. Dunia 1 berhenti lebih dari satu jam. Sekarang setiap sistem hanya memakai gudang yang masih bisa dijangkau pemiliknya.</dd></div>
+        <div><dt data-i="e9.s7.k3">Centang yang tidak pernah muncul</dt><dd data-i="e9.s7.v3">Beberapa pemain sudah memenuhi syarat arah nasional, tetapi mesin tidak mengenali cara mereka melakukannya. Sekarang tiap syarat menampilkan angkanya, dan semua cara yang sah ikut dihitung.</dd></div>
+      </dl>
+    </section>
+
+    <section class="blk" id="layar" aria-labelledby="e9-s8">
+      <h2 id="e9-s8" data-i="e9.s8.h">Layar dan peta</h2>
+      <figure class="shotfig entry-fig"><img src="/assets/img/devdiary/2027-01-02-panel.webp" width="1366" height="1544" loading="lazy" alt="Jendela Bangunan di PC, sebelum dan sesudah. Di atas, jendelanya menutupi lebih dari separuh layar. Di bawah, jendelanya sekitar seperempat layar dan petanya terlihat luas." data-i-alt="e9.f1.alt"><figcaption data-i="e9.f1.cap">Jendela Bangunan di PC. Atas: sebelumnya. Bawah: sekarang. Dunia uji, versi pengembangan.</figcaption></figure>
+      <dl class="qa">
+        <div><dt data-i="e9.s8.k1">Peta 2.5D</dt><dd data-i="e9.s8.v1">Semua jenis jalan dan jalur feri sekarang terlihat dari jauh. Ikon pelabuhan, kapal, dan gerobak sama dengan peta 2D.</dd></div>
+        <div><dt data-i="e9.s8.k2">Menggambar jalan dan pelabuhan</dt><dd data-i="e9.s8.v2">Peta tidak lagi mendadak mengecil, lebih ringan, dan tidak bisa digeser keluar dunia.</dd></div>
+        <div><dt data-i="e9.s8.k3">Kemarahan rakyat</dt><dd data-i="e9.s8.v3">Setiap perubahan menyebut sebab, tanggal, dan besarnya.</dd></div>
+        <div><dt data-i="e9.s8.k4">Mode gelap di HP</dt><dd data-i="e9.s8.v4">Beberapa browser membalik warna kertas menjadi cokelat gelap yang sulit dibaca. Itu sudah kami cegah.</dd></div>
+      </dl>
+      <figure class="shotfig entry-fig"><img src="/assets/img/devdiary/2027-01-02-jalan.webp" width="1380" height="563" loading="lazy" alt="Dua peta Eropa selatan berdampingan. Di kiri jalannya hampir tidak terlihat. Di kanan jalan raya, jalan tanah, dan jalur feri tampak dengan warna masing-masing." data-i-alt="e9.f2.alt"><figcaption data-i="e9.f2.cap">Peta 2.5D dari jauh. Kiri: sebelumnya. Kanan: sekarang. Data uji, versi pengembangan.</figcaption></figure>
+    </section>
+
+    <section class="blk" id="cara-kerja" aria-labelledby="e9-s9">
+      <h2 id="e9-s9" data-i="e9.s9.h">Bagaimana kami memperbaiki</h2>
+      <dl class="qa">
+        <div><dt data-i="e9.s9.k1">Mencari sebab di data</dt><dd data-i="e9.s9.v1">Kami tidak menebak dari gejala. Kami menelusuri barang, jalan, dan gudang negara yang melapor sampai ketemu angka yang salah.</dd></div>
+        <div><dt data-i="e9.s9.k2">Mencoba di salinan dunia</dt><dd data-i="e9.s9.v2">Mesin baru dijalankan dulu di salinan dunia kalian. Skrip membuat perang, pendudukan, dan negara yang kalah, lalu memeriksa hasilnya.</dd></div>
+        <div><dt data-i="e9.s9.k3">Menghitung barang</dt><dd data-i="e9.s9.v3">Untuk perubahan ekonomi, jumlah barang sebelum dan sesudah harus cocok. Tidak boleh ada yang hilang atau muncul begitu saja.</dd></div>
+        <div><dt data-i="e9.s9.k4">Menyala lebih cepat</dt><dd data-i="e9.s9.v4">Data Dunia 2 sudah 2,7 GB, dan mesin memeriksanya dua kali setiap menyala. Itu memakan sekitar 7 menit. Sekarang cukup sekali dengan cara baca yang lebih cepat, sekitar 1 menit.</dd></div>
+      </dl>
+    </section>
+
+    <section class="blk" id="salah-kami" aria-labelledby="e9-s10">
+      <h2 id="e9-s10" data-i="e9.s10.h">Kesalahan kami</h2>
+      <div class="copy entry-copy">
+        <p data-i="e9.s10.p1">Tidak semuanya berjalan mulus, dan sebagian gangguan datang dari kami sendiri.</p>
+      </div>
+      <dl class="qa">
+        <div><dt data-i="e9.s10.k1">1 Januari, dini hari</dt><dd data-i="e9.s10.v1">Dunia 1 berhenti maju dari sekitar pukul 00.55 sampai 02.09 WIB karena bug gudang di atas.</dd></div>
+        <div><dt data-i="e9.s10.k2">1 Januari, malam</dt><dd data-i="e9.s10.v2">Sekitar pukul 20.30 WIB, satu pemasangan gagal dan Dunia 2 mati sekitar 7 menit. Sesudah itu kedua dunia sempat lambat, karena kami menyiapkan versi baru di komputer yang sama. Sekarang pekerjaan itu dibatasi supaya tidak mengganggu permainan.</dd></div>
+      </dl>
+    </section>
+
+    <section class="blk" id="belum-beres" aria-labelledby="e9-s11">
+      <h2 id="e9-s11" data-i="e9.s11.h">Yang belum beres</h2>
+      <div class="copy entry-copy">
+        <p data-i="e9.s11.p1">Menghapus ratusan bangunan sekaligus masih sering gagal. Penyebabnya sudah ketemu, dan perbaikannya sedang kami pasang.</p>
+        <p data-i="e9.s11.p2">Satu hari game sekarang bisa lebih lama dari 12 detik, terutama di Dunia 1, karena dunianya makin besar. Banyak riset juga masih menunggu kertas.</p>
+        <p data-i="e9.s11.p3">Kapal perang dan penutupan laut tetap mati selama Beta 2.</p>
+      </div>
+    </section>
+
+    <section class="blk" id="berikutnya" aria-labelledby="e9-s12">
+      <h2 id="e9-s12" data-i="e9.s12.h">Berikutnya</h2>
+      <div class="copy entry-copy">
+        <p data-i="e9.s12.p1">Kereta api, upah minimum, obrolan global, dan ide besar lain dari kalian tetap tercatat. Kami tidak menambah sistem baru selama beta, dan pilihannya nanti mengikuti data dari pemain.</p>
+        <p data-i="e9.s12.p2">Di belakang layar kami juga merancang singleplayer yang memakai mesin dan aturan yang sama dengan multiplayer. Dengan begitu, bug yang dibetulkan di satu mode ikut beres di mode lainnya.</p>
+        <p data-i="e9.s12.p3">Terima kasih untuk setiap laporan, tangkapan layar, dan keluhan. Kalau ada yang terasa aneh, ceritakan. Banyak perbaikan di catatan ini berawal dari satu pesan pemain.</p>
+      </div>
+      <div class="entry-end">
+        <a class="btn btn-line" href="/devdiary/" data-i="e.back">Semua catatan dev diary</a>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <img src="/assets/img/fn-emblem.webp" alt="" width="64" height="68" loading="lazy">
+      <p><strong>FictNation Corporation</strong><span data-i="foot.line">Pengembang game FictNation: 20th Century.</span></p>
+    </div>
+    <nav aria-label="Game" data-i-label="foot.c1">
+      <h3 data-i="foot.c1">Game</h3>
+      <a href="/#game" data-i="foot.l1">Game kami</a>
+      <a href="/game/" data-i="foot.l2">Tentang game</a>
+      <a href="/devdiary/" data-i="foot.l6">Dev Diary</a>
+    </nav>
+    <nav aria-label="Perusahaan" data-i-label="foot.c2">
+      <h3 data-i="foot.c2">Perusahaan</h3>
+      <a href="/#perusahaan" data-i="foot.l4">Tentang kami</a>
+      <a href="/#tim" data-i="foot.l5">Tim</a>
+    </nav>
+    <nav aria-label="Ikuti" data-i-label="foot.c3">
+      <h3 data-i="foot.c3">Ikuti</h3>
+      <a href="https://www.instagram.com/fictnation_official/" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+  </div>
+  <div class="wrap foot-small">
+    <p data-i="foot.dev">FictNation: 20th Century belum dirilis. Tangkapan layar berasal dari versi pengembangan.</p>
+    <p data-i="foot.map">Data peta: Natural Earth, Copernicus DEM (DLR, Airbus DS), dan ESA WorldCover 2021 (CC BY 4.0).</p>
+    <p>© 2027 FictNation Corporation</p>
+  </div>
+</footer>
+
+<script src="/js/i18n.js"></script>
+<script src="/js/main.js"></script>
+</body>
+</html>
